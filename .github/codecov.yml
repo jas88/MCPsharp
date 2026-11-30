@@ -1,0 +1,9 @@
+# Coverage varies by a handful of lines between otherwise identical runs
+# (timing-dependent test paths), so allow a small tolerance on the project
+# check rather than failing PRs that change no source code.
+coverage:
+  status:
+    project:
+      default:
+        target: auto
+        threshold: 0.1%
