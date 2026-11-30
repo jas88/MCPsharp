@@ -23,7 +23,7 @@ public partial class RoslynWorkspace : IDisposable
     private readonly SemanticModelCache _semanticModelCache;
     private readonly CompilationCache _compilationCache;
     private readonly SemaphoreSlim _refreshLock = new(1, 1);
-    private readonly object _disposeLock = new();
+    private readonly Lock _disposeLock = new();
     private bool _disposed;
     private WorkspaceHealth _health = new();
 

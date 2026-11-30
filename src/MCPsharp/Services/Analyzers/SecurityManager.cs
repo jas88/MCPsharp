@@ -17,7 +17,7 @@ public partial class SecurityManager : ISecurityManager
     private readonly Dictionary<string, AnalyzerPermissions> _permissions;
     private readonly List<X509Certificate2> _trustedCertificates;
     private readonly List<SecurityEvent> _securityLog;
-    private readonly object _logLock = new();
+    private readonly Lock _logLock = new();
 
     public SecurityManager(ILogger<SecurityManager> logger, string basePath)
     {

@@ -11,7 +11,7 @@ public sealed class SemanticModelCache : IDisposable
     private readonly ConcurrentDictionary<DocumentId, WeakReference<SemanticModel>> _cache = new();
     private readonly ConcurrentDictionary<DocumentId, int> _documentVersions = new();
     private readonly SemaphoreSlim _lock = new(1, 1);
-    private readonly object _disposeLock = new();
+    private readonly Lock _disposeLock = new();
     private bool _disposed;
 
     /// <summary>

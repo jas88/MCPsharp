@@ -18,7 +18,7 @@ public partial class AnalyzerSandbox : IAnalyzerSandbox
     private readonly ChannelReader<SandboxOperation> _operationReader;
     private readonly CancellationTokenSource _cancellationTokenSource;
     private readonly Task _processingTask;
-    private readonly object _usageLock = new();
+    private readonly Lock _usageLock = new();
 
     private SandboxUsage _currentUsage;
     private bool _disposed;
