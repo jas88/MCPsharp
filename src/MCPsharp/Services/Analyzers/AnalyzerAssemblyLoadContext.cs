@@ -21,7 +21,7 @@ internal sealed class AnalyzerAssemblyLoadContext : AssemblyLoadContext
         new(OperatingSystem.IsWindows() ? StringComparer.OrdinalIgnoreCase : StringComparer.Ordinal);
 
     private readonly string _directory;
-    private readonly object _loadLock = new();
+    private readonly Lock _loadLock = new();
 
     private AnalyzerAssemblyLoadContext(string directory)
         : base($"Analyzers: {directory}")

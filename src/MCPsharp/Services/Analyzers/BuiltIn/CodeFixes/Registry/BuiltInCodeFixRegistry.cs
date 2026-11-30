@@ -15,7 +15,7 @@ public partial class BuiltInCodeFixRegistry
     private readonly ILogger<BuiltInCodeFixRegistry> _logger;
     private readonly ILoggerFactory _loggerFactory;
     private readonly Dictionary<string, IAutomatedCodeFixProvider> _providers = new();
-    private readonly object _lock = new();
+    private readonly Lock _lock = new();
 
     public BuiltInCodeFixRegistry(
         ILogger<BuiltInCodeFixRegistry> logger,
