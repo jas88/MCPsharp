@@ -10,18 +10,17 @@ updates:
         patterns:
           - "Microsoft.Extensions.*"
       # Roslyn packages pin each other to exact versions, so they must move together.
+      # Microsoft.CodeAnalysis.CSharp.CodeStyle is deliberately left out and not
+      # ignored: it only loads in a compiler of the same or a newer Roslyn version
+      # (CS9057), and the compiler comes from the SDK pinned in global.json. Its own
+      # PR is expected to fail until the dotnet-sdk update that ships that compiler
+      # has merged; rebase it then.
       roslyn:
         patterns:
           - "Microsoft.CodeAnalysis.CSharp"
           - "Microsoft.CodeAnalysis.CSharp.Workspaces"
           - "Microsoft.CodeAnalysis.Workspaces.MSBuild"
           - "Microsoft.CodeAnalysis.Analyzers"
-    ignore:
-      # CodeStyle analyzers only load in a compiler of the same or a newer Roslyn
-      # version (CS9057), and the compiler comes from the SDK pinned in global.json.
-      # Dependabot cannot see that link, so bump this package by hand in the same
-      # PR as the dotnet-sdk update that ships the matching compiler.
-      - dependency-name: "Microsoft.CodeAnalysis.CSharp.CodeStyle"
 
   - package-ecosystem: "github-actions"
     directory: "/"
