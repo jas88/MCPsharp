@@ -9,6 +9,15 @@ updates:
       microsoft-extensions:
         patterns:
           - "Microsoft.Extensions.*"
+      # Roslyn packages pin each other to exact versions, so they must move together.
+      # Microsoft.CodeAnalysis.CSharp.CodeStyle is left out: it needs the matching
+      # compiler, so it can only be bumped once the SDK ships that Roslyn version.
+      roslyn:
+        patterns:
+          - "Microsoft.CodeAnalysis.CSharp"
+          - "Microsoft.CodeAnalysis.CSharp.Workspaces"
+          - "Microsoft.CodeAnalysis.Workspaces.MSBuild"
+          - "Microsoft.CodeAnalysis.Analyzers"
 
   - package-ecosystem: "github-actions"
     directory: "/"
